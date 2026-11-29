@@ -59,8 +59,15 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("korean_vocabulary.apkg"))
     parser.add_argument("--name", default="Korean Vocabulary")
     parser.add_argument("--sort", choices=["source", "korean", "english"], default="korean")
-    parser.add_argument(
+    direction = parser.add_mutually_exclusive_group()
+    direction.add_argument(
         "--reverse", action="store_true", help="Also generate English to Korean cards"
+    )
+    direction.add_argument(
+        "--direction",
+        choices=["korean-to-english", "english-to-korean"],
+        default="korean-to-english",
+        help="Direction for a one-way deck",
     )
     args = parser.parse_args()
     words, duplicates = read_words(args.csv_option or args.csv)
@@ -75,7 +82,7 @@ def main() -> None:
             "afmt": '{{FrontSide}}<hr id="answer"><div>{{English}}</div>',
         }
     ]
-    if args.reverse:
+    if args.reverse or args.direction == "english-to-korean":
         templates.append(
             {
                 "name": "English to Korean",
@@ -83,7 +90,13 @@ def main() -> None:
                 "afmt": '{{FrontSide}}<hr id="answer"><div class="korean">{{Korean}}</div>',
             }
         )
-    variant = "both" if args.reverse else "recognition"
+    if args.direction == "english-to-korean":
+        templates = templates[1:]
+    variant = (
+        "both"
+        if args.reverse
+        else ("production" if args.direction == "english-to-korean" else "recognition")
+    )
     model = Model(
         stable_id(f"anki-korean:words:v1:{variant}"),
         f"Korean Words v1 {variant}",

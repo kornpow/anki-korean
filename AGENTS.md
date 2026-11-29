@@ -22,6 +22,9 @@ than loading the entire codebase at every chat.
 
 ## Korean practice
 
+- For Anki cards, never put Korean text on the English side. Keep English prompts
+  and meanings entirely in English; put Korean answers and hints on the Korean
+  side only. Prioritize English-to-Korean cards for conversation recall practice.
 - Use saved vocabulary and personal lists to ground practice where useful.
 - Use the `find-my-korean-words` skill when checking the user's Duolingo words or
   looking up their saved translations. Do not assume every word in the export is
